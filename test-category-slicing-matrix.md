@@ -78,30 +78,104 @@ Codes: `exam` = `observation-category#exam`; `CH`/`RAD` = `v2-0074`; numerics ar
 **not** members. `display` is omitted throughout so a wrong-display error cannot be mistaken
 for a slicing failure.
 
-## What is already measured
+## Results
 
-From the 26 Nov 2026 build (publisher v3.0.6, AU terminology routing confirmed), replacement
-arms only:
+Build of 27 Nov 2026 00:45 UTC, commit `74ad5bda`, publisher **v3.0.7**.
 
-- Cases 04, 05 and 06 **pass**. These are the failures the original design produced, and the
-  substance of the Firely report: the pattern mechanism tolerates additional codings and is
-  position-independent.
-- Case 01 passes as published and errors when the slice is mandatory, which is the direct
-  evidence that the `memberOf` discriminator is evaluated rather than silently matching
-  nothing.
-- Case 03 **errors in both replacement arms**: `Element matches more than one slice`. A single
-  CodeableConcept carrying both concepts is ambiguous under a `$this` discriminator. This is
-  the one shape the change does not fix.
-- Case 07 raises **no terminology diagnostic in any arm**. As published it passes silently; with
-  the slice mandatory it reports a missing slice, never "code not in the value set".
-  Discrimination by binding selects a slice, it does not validate content.
+Preconditions verified before reading any case: `qa-txservers.html` lists `tx.hl7.org.au`
+and resolves both `pathology-diagnostic-service-category-1` and
+`imaging-anatomic-region-of-interest-1`; all 80 instances present; all six test profiles
+generated snapshots without error. The 27 errors not attributable to the test instances are
+all pre-existing repository issues (duplicate resource titles, unresolvable `downloads.html`
+links, `menu.xml href='#'`, SNOMED medication examples, a wrong LOINC display) — none involve
+the test profiles.
 
-The original arms are what this round adds, to establish the counterfactual rather than
-relying on recollection of earlier runs.
+### Pathology
+
+| # | original | original + mandatory | replacement | replacement + mandatory |
+|---|---|---|---|---|
+| 01 | pass | min unmet 1/2; slice MISSING | pass | min unmet 1/2; slice MISSING |
+| 02 | pass | pass | pass | pass |
+| 03 | matches >1 slice; **fixed value wrong** ×2 | matches >1 slice; fixed value wrong ×2; min unmet 1/2; slice MISSING | matches >1 slice | matches >1 slice; min unmet 1/2; slice MISSING |
+| 04 | **fixed value wrong** | **fixed value wrong** | **pass** | **pass** |
+| 05 | **fixed value wrong** | **fixed value wrong** | **pass** | **pass** |
+| 06 | **fixed value wrong** ×2 | **fixed value wrong** ×2 | **pass** | **pass** |
+| 07 | pass (silent) | pass (silent) | pass (silent) | slice MISSING |
+| 08 | slice MISSING | min unmet 1/2; slice MISSING | slice MISSING | min unmet 1/2; slice MISSING |
+| 09 | slice MISSING | min unmet 1/2; slice MISSING | slice MISSING | min unmet 1/2; both slices MISSING |
+| 10 | slice MISSING | slice MISSING | slice MISSING | slice MISSING |
+| 11 | slice MISSING | slice MISSING | slice MISSING | slice MISSING |
+
+### Imaging
+
+| # | original | original + mandatory | replacement | replacement + mandatory |
+|---|---|---|---|---|
+| 01 | pass | min unmet 1/2; slice MISSING | pass | min unmet 1/2; slice MISSING |
+| 02 | pass | pass | pass | pass |
+| 03 | matches >1 slice; **fixed value wrong** ×2 | matches >1 slice; fixed value wrong ×2; min unmet 1/2; slice MISSING | matches >1 slice | matches >1 slice; min unmet 1/2; slice MISSING |
+| 04 | **fixed value wrong** | **fixed value wrong** | **pass** | **pass** |
+| 05 | **fixed value wrong** | **fixed value wrong** | **pass** | **pass** |
+| 06 | pass (silent) | pass (silent) | pass (silent) | slice MISSING |
+| 07 | slice MISSING | min unmet 1/2; slice MISSING | slice MISSING | min unmet 1/2; slice MISSING |
+| 08 | slice MISSING | min unmet 1/2; slice MISSING | slice MISSING | min unmet 1/2; both slices MISSING |
+| 09 | slice MISSING | slice MISSING | slice MISSING | slice MISSING |
+
+Totals: original **6/20**, original+mandatory **4/20**, replacement **11/20**,
+replacement+mandatory **7/20**. 86 errors across the 80 instances.
+
+## Findings
+
+**1. The replacement fixes the reported defect, and the defect was real.**
+
+Cases 04, 05 and 06 (pathology) and 04 and 05 (imaging) fail on the original and pass on the
+replacement. They are the whole of the 5-case gap between the two base columns; nothing else
+moved. The message text shows the mechanism:
+
+> `Observation.category[0].coding[1].code` — Value is `'exam'` but is fixed to `'laboratory'`
+> in the profile `…au-pathologyresult-test-original|7.0.0-ci-build#Observation.category:lab.coding.code`
+
+This is the slice-matching asymmetry. The slice matches on the strength of `coding[0]`, and
+`fixedCode`/`fixedUri` on `lab.coding.code` and `lab.coding.system` are then applied to **every**
+coding in that CodeableConcept — so any additional coding errors, whatever it is and wherever
+it sits. Case 05 proves it is position-independent; case 06 produces two errors for a single
+SNOMED translation, one for system and one for code. `patternCodeableConcept` has no such
+property, which is why the replacement passes all five.
+
+**2. Nothing regresses.** Every case the original passes, the replacement passes. The
+replacement column dominates the original column outright.
+
+**3. Case 03 is pre-existing, not introduced.** `Element matches more than one slice —
+lab, specificDiscipline` fires identically in all four arms, including both original arms.
+Carrying both concepts as two codings inside one CodeableConcept is ambiguous under either
+design. The original is in fact worse: it emits a pair of fixed-value errors on top of the
+multi-slice match, because the second coding is measured against the fixed slice it also
+matched; the replacement emits only the match. Still unresolved, and a candidate for a `coding`
+discriminator or closed/ordered slicing — but it is not a consequence of FHIR-58193.
+
+**4. Both designs are silent on an invalid variable-slice code.** Pathology 07 and imaging 06
+carry a real code under the correct code system that is **not** a member of the bound value
+set. Across the 80 instances there are **zero** terminology diagnostics at any severity — the
+only warnings on those instances are the unrelated performer best-practice and LOINC-units
+warnings. The original's `extensible` binding does not flag it; the replacement's `required`
+binding does not either, because it is consumed as the discriminator, where a non-member
+simply means the slice did not match. The sole arm that says anything is
+replacement+mandatory, and it reports `slice MISSING`, which misdescribes the problem: the
+author did supply a discipline, they supplied an unlisted one.
+
+This is not an argument against the change — the two designs are equally weak here — but if
+rejecting unlisted discipline/region codes matters, neither binding achieves it and a separate
+constraint is needed.
+
+**5. The slices are provably live.** Each mandatory arm diverges from its own base arm on
+cases 01, 08 and 09 (and 06/07 for the replacement), so the discrimination mechanism is being
+evaluated rather than silently matching nothing. For the replacement this is the specific
+evidence that the `$this memberOf '<value set>'` discriminator functions.
 
 ## Reading the results
 
 Confirm `qa-txservers.html` lists `tx.hl7.org.au` **before** interpreting anything. Without AU
 routing the bound value sets are unresolvable, every discipline/region category reports
 `does not match any known slice`, and the run is void regardless of whether the profiles are
-correct.
+correct. A build on 26 Nov initially appeared to condemn the replacement for exactly this
+reason: IG Publisher 3.0.2 made `-tx` suppress the terminology ecosystem unless `-ecosystem`
+was also passed, and build.fhir.org passes `-tx`. Fixed upstream by 3.0.4.
