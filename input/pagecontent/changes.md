@@ -48,6 +48,11 @@ This version introduces the following non-compatible changes.
       <li>Removed invariant inv-relper-4 from RSG.jurisdiction that bound <a href="ValueSet-au-jurisdiction-extended.html">Jurisdiction ValueSet - AU Extended</a> (extensible) (<a href="https://jira.hl7.org/browse/FHIR-58632">FHIR-58632</a>).</li>
     </ul>
   </li>
+  <li><a href="StructureDefinition-date-of-arrival.html">Date of Arrival in Australia</a>:
+    <ul>
+      <li>Changed date accuracy indicator extension URL(<a href="https://jira.hl7.org/browse/FHIR-59704">FHIR-59704</a>).</li>
+    </ul>
+  </li>
 </ul>
 
 #### Reinstated
@@ -124,6 +129,11 @@ This version of current build reinstates profiles not included in the AU Base 7.
       <li>Identifier.value invariant inv-paio-1 additional 10 digit prefix constraints (<a href="https://jira.hl7.org/browse/FHIR-55574">FHIR-55574</a>).</li>
     </ul>
   </li>
+  <li><a href="StructureDefinition-date-of-arrival.html">Date of Arrival in Australia</a>:
+    <ul>
+      <li>Changed date accuracy indicator extension URL(<a href="https://jira.hl7.org/browse/FHIR-59704">FHIR-59704</a>).</li>
+    </ul>
+  </li>
   <li><a href="StructureDefinition-medication-generic-name.html">Medication Generic Drug Name</a>:
     <ul>
       <li>Changed description and element definitions to represent the generic drug name (e.g. active ingredient name) rather than a generic brand product name (<a href="https://jira.hl7.org/browse/FHIR-57962">FHIR-57962</a>).</li>
@@ -163,7 +173,7 @@ This version introduces the following non-compatible changes.
   </li>
   <li><a href="https://hl7.org.au/fhir/7.0.0-ballot1/CodeSystem-au-v2-0203.html">IdentifierType AU</a>:
     <ul>
-      <li>Concept definition changed for NOI (<a href="https://jira.hl7.org/browse/FHIR-55738">FHIR-55738</a>).</li>
+      <li>Concept definition  for NOI (<a href="https://jira.hl7.org/browse/FHIR-55738">FHIR-55738</a>).</li>
     </ul>
   </li>
   <li><a href="https://hl7.org.au/fhir/7.0.0-ballot1/CodeSystem-resource-tag.html">Resource Tag</a>:
@@ -220,12 +230,12 @@ The <a href="https://hl7.org.au/fhir/7.0.0-ballot1/generalguidance.html#hl7-au-f
   </li>
   <li><a href="https://hl7.org.au/fhir/7.0.0-ballot1/StructureDefinition-au-medication.html">AU Base Medication</a>:
     <ul>
-      <li>Changed pre-adoption guidance for Medication.ingredient.strength[x] to use <a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/StructureDefinition-ext-R5-Medication.ing.strength.html">ExtensionMedication_Ingredient_Strength</a> (<a href="https://jira.hl7.org/browse/FHIR-57900">FHIR-57900</a>). </li>
+      <li> pre-adoption guidance for Medication.ingredient.strength[x] to use <a href="http://hl7.org/fhir/uv/xver-r5.r4/0.1.0/StructureDefinition-ext-R5-Medication.ing.strength.html">ExtensionMedication_Ingredient_Strength</a> (<a href="https://jira.hl7.org/browse/FHIR-57900">FHIR-57900</a>). </li>
     </ul>
   </li>
   <li><a href="https://hl7.org.au/fhir/7.0.0-ballot1/StructureDefinition-au-medicationstatement.html">AU Base MedicationStatement</a>:
     <ul>
-      <li>Changed MedicationStatement.medication[x] binding to Australian Medication Use (preferred) (<a href="https://jira.hl7.org/browse/FHIR-53469">FHIR-53469</a>).</li>
+      <li> MedicationStatement.medication[x] binding to Australian Medication Use (preferred) (<a href="https://jira.hl7.org/browse/FHIR-53469">FHIR-53469</a>).</li>
       <li>Added guidance for representing no known medications for a patient (<a href="https://jira.hl7.org/browse/FHIR-53469">FHIR-53469</a>).</li>
     </ul>
   </li>
@@ -262,7 +272,7 @@ The <a href="https://hl7.org.au/fhir/7.0.0-ballot1/generalguidance.html#hl7-au-f
   </li>
   <li><a href="https://hl7.org.au/fhir/7.0.0-ballot1/CodeSystem-au-v2-0203.html">IdentifierType AU</a>:
     <ul>
-      <li>Concept definition changed for NOI (<a href="https://jira.hl7.org/browse/FHIR-55738">FHIR-55738</a>).</li>
+      <li>Concept definition  for NOI (<a href="https://jira.hl7.org/browse/FHIR-55738">FHIR-55738</a>).</li>
       <li>Added code PAIO (<a href="https://jira.hl7.org/browse/FHIR-55738">FHIR-55738</a>).</li>
       <li>Added code HSPO (<a href="https://jira.hl7.org/browse/FHIR-56101">FHIR-56101</a>).</li>
       <li>Added code HAE (<a href="https://jira.hl7.org/browse/FHIR-56102">FHIR-56102</a>).</li>
@@ -358,12 +368,12 @@ The [HL7 AU FHIR Artefact Release Publishing Policy](generalguidance.html#hl7-au
   <li>Added guidance on profiling approach, extension approach, terminology approach, and search parameter approach in the <a href="https://hl7.org.au/fhir/6.0.0/generalguidance.html#implementation-guide-approach">General Guidance</a> page, incorporating content previously published in AU Core (<a href="https://jira.hl7.org/browse/FHIR-52393">FHIR-52393</a>).</li> 
   <li><a href="https://hl7.org.au/fhir/6.0.0/StructureDefinition-au-allergyintolerance.html">AU Base AllergyIntolerance</a>: 
     <ul>
-      <li>Changed AllergyIntolerance.reaction.manifestation binding to Adverse Reaction Clinical Manifestation (preferred) (<a href="https://jira.hl7.org/browse/FHIR-47076">FHIR-47076</a>).</li>
+      <li> AllergyIntolerance.reaction.manifestation binding to Adverse Reaction Clinical Manifestation (preferred) (<a href="https://jira.hl7.org/browse/FHIR-47076">FHIR-47076</a>).</li>
     </ul>
   </li>
   <li><a href="https://hl7.org.au/fhir/6.0.0/StructureDefinition-au-medication.html">AU Base Medication</a>:
     <ul>     
-      <li>Changed Medication.ingredient.item[x] binding to Medication Ingredient (preferred) (<a href="https://jira.hl7.org/browse/FHIR-44781">FHIR-44781</a>).</li>
+      <li> Medication.ingredient.item[x] binding to Medication Ingredient (preferred) (<a href="https://jira.hl7.org/browse/FHIR-44781">FHIR-44781</a>).</li>
     </ul>
   </li>
   <li><a href="https://hl7.org.au/fhir/6.0.0/StructureDefinition-au-patient.html">AU Base Patient</a>:
@@ -518,29 +528,29 @@ The [HL7 AU FHIR Artefact Release Publishing Policy](https://hl7.org.au/fhir/6.0
   </li>  
   <li><a href="https://hl7.org.au/fhir/6.0.0-ballot/StructureDefinition-au-imagingresult.html">AU Base Diagnostic Imaging Result</a>:
     <ul>
-      <li>Changed Observation.effective[x] type to remove type constraint (<a href="https://jira.hl7.org/browse/FHIR-49189">FHIR-49189</a>).</li>
+      <li> Observation.effective[x] type to remove type constraint (<a href="https://jira.hl7.org/browse/FHIR-49189">FHIR-49189</a>).</li>
     </ul>
   </li>
   <li><a href="https://hl7.org.au/fhir/6.0.0-ballot/StructureDefinition-au-imagingreport.html">AU Base Diagnostic Imaging Report</a>: 
     <ul>
-      <li>DiagnosticReport.extension changed to add Patient Sex Parameter For Clinical Use (<a href="https://jira.hl7.org/browse/FHIR-51408">FHIR-51408</a>).</li>
+      <li>DiagnosticReport.extension  to add Patient Sex Parameter For Clinical Use (<a href="https://jira.hl7.org/browse/FHIR-51408">FHIR-51408</a>).</li>
     </ul>
   </li>
   <li><a href="https://hl7.org.au/fhir/6.0.0-ballot/StructureDefinition-au-diagnosticreport.html">AU Base DiagnosticReport</a>: 
     <ul>
-      <li>DiagnosticReport.extension changed to add Patient Sex Parameter For Clinical Use (<a href="https://jira.hl7.org/browse/FHIR-51408">FHIR-51408</a>).</li>
+      <li>DiagnosticReport.extension  to add Patient Sex Parameter For Clinical Use (<a href="https://jira.hl7.org/browse/FHIR-51408">FHIR-51408</a>).</li>
     </ul>
   </li>
   <li><a href="https://hl7.org.au/fhir/6.0.0-ballot/StructureDefinition-au-encounter.html">AU Base Encounter</a>:
     <ul>
-      <li>Changed Encounter.reasonCode binding to Reason for Encounter (preferred)  (<a href="https://jira.hl7.org/browse/FHIR-50996">FHIR-50996</a>).</li>
+      <li> Encounter.reasonCode binding to Reason for Encounter (preferred)  (<a href="https://jira.hl7.org/browse/FHIR-50996">FHIR-50996</a>).</li>
       <li>Removed deprecated extension Associated Healthcare Service and added guidance on pre-adoption of FHIR R5 Encounter.participant.actor element  (<a href="https://jira.hl7.org/browse/FHIR-50538">FHIR-50538</a>).</li>
     </ul>
   </li>  
   <li><a href="https://hl7.org.au/fhir/6.0.0-ballot/StructureDefinition-au-healthcareservice.html">AU Base HealthcareService</a>:
     <ul>
-      <li>Changed HealthcareService.availableTime.availableStartTime to replace Australian Time Zone extension with the international Timezone Code extension (<a href="https://jira.hl7.org/browse/FHIR-46319">FHIR-46319</a>).</li>
-      <li>Changed HealthcareService.availableTime.availableEndTime to replace Australian Time Zone extension with the international Timezone Code extension (<a href="https://jira.hl7.org/browse/FHIR-46319">FHIR-46319</a>).</li>
+      <li> HealthcareService.availableTime.availableStartTime to replace Australian Time Zone extension with the international Timezone Code extension (<a href="https://jira.hl7.org/browse/FHIR-46319">FHIR-46319</a>).</li>
+      <li> HealthcareService.availableTime.availableEndTime to replace Australian Time Zone extension with the international Timezone Code extension (<a href="https://jira.hl7.org/browse/FHIR-46319">FHIR-46319</a>).</li>
       <li>Added HealthcareService.communication binding to Common Languages in Australia (extensible) (<a href="https://jira.hl7.org/browse/FHIR-46322">FHIR-46322</a>).</li>
     </ul>
   </li>
