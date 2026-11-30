@@ -1,6 +1,6 @@
 <div class="stu-note" markdown="1">
 
-#### AU Base 7.0.0-preview1 for Connectathon 
+<b>AU Base 7.0.0-preview1 for Connectathon</b>
 
 This December 2026 preview snapshot supports the HL7 Australia December Connectathon event prior to the final publication of AU Base 7.0.0.
 
