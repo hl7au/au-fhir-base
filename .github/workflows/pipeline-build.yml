@@ -100,6 +100,32 @@ jobs:
       run: |
         java -jar input-cache/publisher.jar -generate-package-registry webroot
       
+    - name: Clear previously staged copy of this version
+      run: |
+        # /webroot is a persistent volume on the self-hosted runner, and the S3 sync
+        # above runs without --delete, so output staged by an earlier run of the SAME
+        # version survives. The go-publisher then refuses to overwrite it:
+        #   ERROR @ parameters: Nominated path '.../fhir/<version>' already exists
+        # That guard protects released versions, so only clear the one version this
+        # build is about to stage, read from the IG itself rather than from the tag
+        # (release-6.1.1-draft-1 and -2 both published as 6.1.1-draft).
+        VERSION=$(sed -n 's/.*<version value="\([^"]*\)".*/\1/p' hl7au/au-fhir-base/input/ig.xml | head -1)
+        if [ -z "$VERSION" ]; then
+          echo "Could not read <version> from hl7au/au-fhir-base/input/ig.xml"
+          exit 1
+        fi
+        if [ "$VERSION" = "current" ]; then
+          echo "Refusing to clear the continuous-build directory (version=current)"
+          exit 1
+        fi
+        STAGED="webroot/fhir/$VERSION"
+        if [ -d "$STAGED" ]; then
+          echo "Removing previously staged $STAGED"
+          rm -rf "$STAGED"
+        else
+          echo "No previously staged copy at $STAGED"
+        fi
+
     - name: Run Aubase Go Publisher build
       run: |
         # IG Publisher 3.0.8 rejects relative paths for every -go-publish parameter
