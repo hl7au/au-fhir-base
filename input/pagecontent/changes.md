@@ -50,7 +50,7 @@ This version introduces the following non-compatible changes.
   </li>
   <li><a href="StructureDefinition-date-of-arrival.html">Date of Arrival in Australia</a>:
     <ul>
-      <li>Changed date accuracy indicator extension URL(<a href="https://jira.hl7.org/browse/FHIR-59704">FHIR-59704</a>).</li>
+      <li>Changed date accuracy indicator extension URL (<a href="https://jira.hl7.org/browse/FHIR-59704">FHIR-59704</a>).</li>
     </ul>
   </li>
 </ul>
@@ -131,7 +131,7 @@ This version of current build reinstates profiles not included in the AU Base 7.
   </li>
   <li><a href="StructureDefinition-date-of-arrival.html">Date of Arrival in Australia</a>:
     <ul>
-      <li>Changed date accuracy indicator extension URL(<a href="https://jira.hl7.org/browse/FHIR-59704">FHIR-59704</a>).</li>
+      <li>Changed date accuracy indicator extension URL (<a href="https://jira.hl7.org/browse/FHIR-59704">FHIR-59704</a>).</li>
     </ul>
   </li>
   <li><a href="StructureDefinition-medication-generic-name.html">Medication Generic Drug Name</a>:
