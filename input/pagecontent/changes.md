@@ -1,9 +1,9 @@
-### Release TBD
-- Publication date: TBD
-- Publication status: TBD
+### Release 7.0.0-preview
+- Publication date: 2026-11-30
+- Publication status: Preview
 - Based on FHIR version: 4.0.1
  
-This change log documents the significant updates and resolutions implemented from version <a href="https://hl7.org.au/fhir/7.0.0-ballot1/index.html">7.0.0-ballot1</a> to TBD. 
+This change log documents the significant updates and resolutions implemented from version <a href="https://hl7.org.au/fhir/7.0.0-ballot1/index.html">7.0.0-ballot1</a> to <a href="https://hl7.org.au/fhir/7.0.0-preview1/index.html">7.0.0-preview1</a>. 
 
 #### Breaking Changes <a name="breakingchangestbd"></a>
 This version introduces the following non-compatible changes.
