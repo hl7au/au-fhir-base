@@ -101,4 +101,15 @@ jobs:
         java -jar input-cache/publisher.jar -generate-package-registry webroot
       
     - name: Run Aubase Go Publisher build
-      run:  java -jar ./input-cache/publisher.jar -go-publish -source ./hl7au/au-fhir-base -web ./webroot -history ./fhir-history -registry ./ig-registry/fhir-ig-list.json -templates ./templates
+      run: |
+        # IG Publisher 3.0.8 rejects relative paths for every -go-publish parameter
+        # ("The parameter -source must be an absolute path"). Update Publisher always
+        # fetches the latest publisher, so this started failing when that check landed
+        # upstream. Pass absolute paths; $PWD is the workspace root, the same base the
+        # previous ./ paths resolved against.
+        java -jar ./input-cache/publisher.jar -go-publish \
+          -source "$PWD/hl7au/au-fhir-base" \
+          -web "$PWD/webroot" \
+          -history "$PWD/fhir-history" \
+          -registry "$PWD/ig-registry/fhir-ig-list.json" \
+          -templates "$PWD/templates"
