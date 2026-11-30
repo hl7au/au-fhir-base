@@ -74,7 +74,15 @@ jobs:
     - name: Update Publisher
       run: |
         echo "Updating Publisher"
+        # _updatePublisher.sh only writes to input-cache/ if publisher.jar is ALREADY
+        # there; otherwise it falls back to $FHIR_PUBLISHER_HOME (default
+        # $HOME/.fhir/tools/publisher), which the steps below do not look in. The
+        # container's $HOME is ephemeral while the workspace persists, so that
+        # fallback only worked while a previous run had left a jar behind. Pin the
+        # publisher home to input-cache so the location is deterministic.
+        export FHIR_PUBLISHER_HOME="$PWD/input-cache"
         curl -sSL https://raw.githubusercontent.com/HL7/ig-publisher-scripts/main/_updatePublisher.sh | bash -s -- -f -y # uses the latest update script from the ig-publisher-scripts repository
+        ls -l input-cache/publisher.jar
          
     - name: Basic Publish for Aubase
       run: |
