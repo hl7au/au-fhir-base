@@ -23,7 +23,16 @@ jobs:
     # to save load time can build custom image with dependencies and push to docker hub
     - name: install aws cli
       run: |
-        apt-get update && apt-get install -y unzip
+        # The self-hosted runner blocks outbound port 80, so archive.ubuntu.com and
+        # security.ubuntu.com are unreachable over plain HTTP. Point apt at an HTTPS
+        # mirror (AARNet carries noble, noble-updates and noble-security).
+        for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+          if [ -f "$f" ]; then
+            sed -i -E 's#https?://(archive|security)\.ubuntu\.com/ubuntu#https://mirror.aarnet.edu.au/pub/ubuntu/archive#g' "$f"
+          fi
+        done
+        apt-get update
+        apt-get install -y unzip
         curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
         unzip -q awscliv2.zip
         ./aws/install --update
@@ -65,7 +74,15 @@ jobs:
     - name: Update Publisher
       run: |
         echo "Updating Publisher"
+        # _updatePublisher.sh only writes to input-cache/ if publisher.jar is ALREADY
+        # there; otherwise it falls back to $FHIR_PUBLISHER_HOME (default
+        # $HOME/.fhir/tools/publisher), which the steps below do not look in. The
+        # container's $HOME is ephemeral while the workspace persists, so that
+        # fallback only worked while a previous run had left a jar behind. Pin the
+        # publisher home to input-cache so the location is deterministic.
+        export FHIR_PUBLISHER_HOME="$PWD/input-cache"
         curl -sSL https://raw.githubusercontent.com/HL7/ig-publisher-scripts/main/_updatePublisher.sh | bash -s -- -f -y # uses the latest update script from the ig-publisher-scripts repository
+        ls -l input-cache/publisher.jar
          
     - name: Basic Publish for Aubase
       run: |
@@ -81,7 +98,44 @@ jobs:
       
     - name: Generate Package Registry
       run: |
-        java -jar input-cache/publisher.jar -generate-package-registry webroot
+        java -jar input-cache/publisher.jar -generate-package-registry webroota
       
+    - name: Clear previously staged copy of this version
+      run: |
+        # /webroot is a persistent volume on the self-hosted runner, and the S3 sync
+        # above runs without --delete, so output staged by an earlier run of the SAME
+        # version survives. The go-publisher then refuses to overwrite it:
+        #   ERROR @ parameters: Nominated path '.../fhir/<version>' already exists
+        # That guard protects released versions, so only clear the one version this
+        # build is about to stage, read from the IG itself rather than from the tag
+        # (release-6.1.1-draft-1 and -2 both published as 6.1.1-draft).
+        VERSION=$(sed -n 's/.*<version value="\([^"]*\)".*/\1/p' hl7au/au-fhir-base/input/ig.xml | head -1)
+        if [ -z "$VERSION" ]; then
+          echo "Could not read <version> from hl7au/au-fhir-base/input/ig.xml"
+          exit 1
+        fi
+        if [ "$VERSION" = "current" ]; then
+          echo "Refusing to clear the continuous-build directory (version=current)"
+          exit 1
+        fi
+        STAGED="webroot/fhir/$VERSION"
+        if [ -d "$STAGED" ]; then
+          echo "Removing previously staged $STAGED"
+          rm -rf "$STAGED"
+        else
+          echo "No previously staged copy at $STAGED"
+        fi
+
     - name: Run Aubase Go Publisher build
-      run:  java -jar ./input-cache/publisher.jar -go-publish -source ./hl7au/au-fhir-base -web ./webroot -history ./fhir-history -registry ./ig-registry/fhir-ig-list.json -templates ./templates
+      run: |
+        # IG Publisher 3.0.8 rejects relative paths for every -go-publish parameter
+        # ("The parameter -source must be an absolute path"). Update Publisher always
+        # fetches the latest publisher, so this started failing when that check landed
+        # upstream. Pass absolute paths; $PWD is the workspace root, the same base the
+        # previous ./ paths resolved against.
+        java -jar ./input-cache/publisher.jar -go-publish \
+          -source "$PWD/hl7au/au-fhir-base" \
+          -web "$PWD/webroot" \
+          -history "$PWD/fhir-history" \
+          -registry "$PWD/ig-registry/fhir-ig-list.json" \
+          -templates "$PWD/templates"
