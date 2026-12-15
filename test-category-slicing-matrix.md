@@ -133,10 +133,10 @@ original+mandatory **4/20**, replacement **11/20**, replacement+mandatory **7/20
 ### Errors and warnings per case, as the validator reported them
 
 Diagnostics anchored on `Observation.category`, plus the profile-level `Minimum` and
-`Minimum_SLICE` errors which the validator anchors on `Observation`. A blank cell means no
-error or warning at all. `information`-level diagnostics are omitted here — three fire on
-category paths in every arm and none of them indicates a profile binding was checked; see
-finding 4.
+`Minimum_SLICE` errors which the validator anchors on `Observation`. Every entry is prefixed
+with the severity the validator gave it, `err:` or `warn:`. A blank cell means no error or
+warning at all. `information`-level diagnostics are omitted — three fire on category paths in
+nearly every arm and none of them indicates a profile binding was checked; see finding 4.
 
 Not counted: the two ambient warnings every instance carries regardless of arm
 (`All_observations_should_have_a_performer` ×80, `OBSERVATION_LOINC_UNITS_REQUIRED` ×44) and
@@ -146,48 +146,51 @@ the `Observation.code` diagnostics on the imaging instances.
 
 | # | instance carries | original | orig + mand | replacement | repl + mand |
 |---|---|---|---|---|---|
-| 01 | lab only — no discipline | | 2e minUnmet, sliceMissing | | 2e minUnmet, sliceMissing |
-| 02 | lab ; CH — the intended shape | | | | |
-| 03 | lab + CH in one CC | 3e match>1, fixedWrong×2 | 5e match>1, minUnmet, sliceMissing, fixedWrong×2 | 1e match>1 | 3e match>1, minUnmet, sliceMissing |
-| 04 | lab + exam ; CH — extra code, same CS | 1e fixedWrong | 1e fixedWrong | | |
-| 05 | exam + lab ; CH — fixed code second | 1e fixedWrong | 1e fixedWrong | | |
-| 06 | lab + SNOMED ; CH — translation | 2e fixedWrong×2 | 2e fixedWrong×2 | | |
-| 07 | lab ; RAD — discipline not in bound VS | | | | 1e sliceMissing |
-| 08 | CH only — fixed category absent | 1e sliceMissing | 2e minUnmet, sliceMissing | 1e sliceMissing | 2e minUnmet, sliceMissing |
-| 09 | text only — nothing to discriminate on | 1e sliceMissing | 3e minUnmet, sliceMissing×2 | 1e sliceMissing | 3e minUnmet, sliceMissing×2 |
-| 10 | code, no system | 1e 1w sliceMissing, noSystem | 1e 1w sliceMissing, noSystem | 1e 1w sliceMissing, noSystem | 1e 1w sliceMissing, noSystem |
-| 11 | system, no code | 1e 1w sliceMissing, noCode | 1e 1w sliceMissing, noCode | 1e 1w sliceMissing, noCode | 1e 1w sliceMissing, noCode |
+| 01 | lab only — no discipline |  | err:minUnmet, err:sliceMissing |  | err:minUnmet, err:sliceMissing |
+| 02 | lab ; CH — the intended shape |  |  |  |  |
+| 03 | lab + CH in one CC | err:match>1, err:fixedWrong×2 | err:match>1, err:minUnmet, err:sliceMissing, err:fixedWrong×2 | err:match>1 | err:match>1, err:minUnmet, err:sliceMissing |
+| 04 | lab + exam ; CH — extra code, same CS | err:fixedWrong | err:fixedWrong |  |  |
+| 05 | exam + lab ; CH — fixed code second | err:fixedWrong | err:fixedWrong |  |  |
+| 06 | lab + SNOMED ; CH — translation | err:fixedWrong×2 | err:fixedWrong×2 |  |  |
+| 07 | lab ; RAD — discipline not in bound VS |  |  |  | err:sliceMissing |
+| 08 | CH only — fixed category absent | err:sliceMissing | err:minUnmet, err:sliceMissing | err:sliceMissing | err:minUnmet, err:sliceMissing |
+| 09 | text only — nothing to discriminate on | err:sliceMissing | err:minUnmet, err:sliceMissing×2 | err:sliceMissing | err:minUnmet, err:sliceMissing×2 |
+| 10 | code, no system | err:sliceMissing, warn:noSystem | err:sliceMissing, warn:noSystem | err:sliceMissing, warn:noSystem | err:sliceMissing, warn:noSystem |
+| 11 | system, no code | err:sliceMissing, warn:noCode | err:sliceMissing, warn:noCode | err:sliceMissing, warn:noCode | err:sliceMissing, warn:noCode |
 
 #### Imaging
 
 | # | instance carries | original | orig + mand | replacement | repl + mand |
 |---|---|---|---|---|---|
-| 01 | imaging only — no region | | 2e minUnmet, sliceMissing | | 2e minUnmet, sliceMissing |
-| 02 | imaging ; region — the intended shape | | | | |
-| 03 | both in one CC | 3e match>1, fixedWrong×2 | 5e match>1, minUnmet, sliceMissing, fixedWrong×2 | 1e match>1 | 3e match>1, minUnmet, sliceMissing |
-| 04 | imaging + exam ; region — extra code, same CS | 1e fixedWrong | 1e fixedWrong | | |
-| 05 | exam + imaging ; region — fixed code second | 1e fixedWrong | 1e fixedWrong | | |
-| 06 | imaging ; 39607008 — region not in bound VS | | | | 1e sliceMissing |
-| 07 | region only — fixed category absent | 1e sliceMissing | 2e minUnmet, sliceMissing | 1e sliceMissing | 2e minUnmet, sliceMissing |
-| 08 | text only — nothing to discriminate on | 1e sliceMissing | 3e minUnmet, sliceMissing×2 | 1e sliceMissing | 3e minUnmet, sliceMissing×2 |
-| 09 | system, no code | 1e 1w sliceMissing, noSystem | 1e 1w sliceMissing, noSystem | 1e 1w sliceMissing, noSystem | 1e 1w sliceMissing, noSystem |
+| 01 | imaging only — no region |  | err:minUnmet, err:sliceMissing |  | err:minUnmet, err:sliceMissing |
+| 02 | imaging ; region — the intended shape |  |  |  |  |
+| 03 | both in one CC | err:match>1, err:fixedWrong×2 | err:match>1, err:minUnmet, err:sliceMissing, err:fixedWrong×2 | err:match>1 | err:match>1, err:minUnmet, err:sliceMissing |
+| 04 | imaging + exam ; region — extra code, same CS | err:fixedWrong | err:fixedWrong |  |  |
+| 05 | exam + imaging ; region — fixed code second | err:fixedWrong | err:fixedWrong |  |  |
+| 06 | imaging ; 39607008 — region not in bound VS |  |  |  | err:sliceMissing |
+| 07 | region only — fixed category absent | err:sliceMissing | err:minUnmet, err:sliceMissing | err:sliceMissing | err:minUnmet, err:sliceMissing |
+| 08 | text only — nothing to discriminate on | err:sliceMissing | err:minUnmet, err:sliceMissing×2 | err:sliceMissing | err:minUnmet, err:sliceMissing×2 |
+| 09 | system, no code | err:sliceMissing, warn:noCode | err:sliceMissing, warn:noCode | err:sliceMissing, warn:noCode | err:sliceMissing, warn:noCode |
 
 #### Labels
 
 | label | severity | validator message id | means | n |
 |---|---|---|---|---|
-| `fixedWrong` | error | `_DT_Fixed_Wrong` | a coding breaks `fixedUri`/`fixedCode` on the fixed slice | 20 |
-| `match>1` | error | `Validation_VAL_Profile_MatchMultiple` | one CodeableConcept matches both slices | 8 |
-| `sliceMissing` | error | `Validation_VAL_Profile_Minimum_SLICE` | a required slice has no matching element | 42 |
-| `minUnmet` | error | `Validation_VAL_Profile_Minimum` | `Observation.category` min 2 not met | 16 |
-| `noSystem` | warning | `Coding_has_no_system__cannot_validate` | coding has no system, so it cannot be validated | 4 |
-| `noCode` | warning | `NO_CODE_PROVIDED_VERSION` | no code supplied | 8 |
+| `err:fixedWrong` | error | `_DT_Fixed_Wrong` | a coding breaks `fixedUri`/`fixedCode` on the fixed slice | 20 |
+| `err:match>1` | error | `Validation_VAL_Profile_MatchMultiple` | one CodeableConcept matches both slices | 8 |
+| `err:sliceMissing` | error | `Validation_VAL_Profile_Minimum_SLICE` | a required slice has no matching element | 42 |
+| `err:minUnmet` | error | `Validation_VAL_Profile_Minimum` | `Observation.category` min 2 not met | 16 |
+| `warn:noSystem` | warning | `Coding_has_no_system__cannot_validate` | coding has no system, so it cannot be validated | 4 |
+| `warn:noCode` | warning | `NO_CODE_PROVIDED_VERSION` | no code supplied | 8 |
 
-`fixedWrong` occurs only in the two original columns, and it is the entire difference on cases
-04, 05 and 06, which go from 1–2 errors to clean. Apart from case 03, where the original
-carries two extra errors, the replacement columns are otherwise identical to the original
-columns. Cases 10, 11 and img-09 are flat across all four arms: a half-supplied coding defeats
-both designs identically, so they discriminate nothing between the designs.
+`err:fixedWrong` occurs only in the two original columns, and it is the entire difference on
+cases 04, 05 and 06, which go from one or two errors to clean. Apart from case 03, where the
+original carries two extra errors, the replacement columns are otherwise identical to the
+original columns. Cases 10, 11 and img-09 are flat across all four arms: a half-supplied coding
+defeats both designs identically, so they discriminate nothing between the designs.
+
+Every warning in the run is by construction — the half-supplied codings of cases 10, 11 and
+img-09. No warning distinguishes the two designs; the entire signal is at `err:`.
 
 No diagnostic at any severity, in any arm, cites either profile-bound AU category value set.
 
