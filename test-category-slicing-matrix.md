@@ -130,56 +130,64 @@ Cases where the two designs diverge: **04, 05** (and 03 partly).
 see the severity tables. Totals on that definition: original **6/20**,
 original+mandatory **4/20**, replacement **11/20**, replacement+mandatory **7/20**.
 
-### Severity per case, as the validator reported it
+### Errors and warnings per case, as the validator reported them
 
-Counted over diagnostics anchored on `Observation.category`, plus the profile-level
-`Minimum`/`Minimum_SLICE` errors which the validator anchors on `Observation`. Excludes the
-two ambient warnings carried by every instance regardless of arm
+Diagnostics anchored on `Observation.category`, plus the profile-level `Minimum` and
+`Minimum_SLICE` errors which the validator anchors on `Observation`. A blank cell means no
+error or warning at all. `information`-level diagnostics are omitted here — three fire on
+category paths in every arm and none of them indicates a profile binding was checked; see
+finding 4.
+
+Not counted: the two ambient warnings every instance carries regardless of arm
 (`All_observations_should_have_a_performer` ×80, `OBSERVATION_LOINC_UNITS_REQUIRED` ×44) and
 the `Observation.code` diagnostics on the imaging instances.
 
 #### Pathology
 
-| # | original | original + mandatory | replacement | replacement + mandatory |
-|---|---|---|---|---|
-| 01 | 0e 0w 0i | 2e 0w 0i | 0e 0w 0i | 2e 0w 0i |
-| 02 | 0e 0w 1i | 0e 0w 1i | 0e 0w 1i | 0e 0w 1i |
-| 03 | 3e 0w 0i | 5e 0w 0i | 1e 0w 0i | 3e 0w 0i |
-| 04 | 1e 0w 1i | 1e 0w 1i | 0e 0w 1i | 0e 0w 1i |
-| 05 | 1e 0w 1i | 1e 0w 1i | 0e 0w 1i | 0e 0w 1i |
-| 06 | 2e 0w 3i | 2e 0w 3i | 0e 0w 3i | 0e 0w 3i |
-| 07 | 0e 0w 1i | 0e 0w 1i | 0e 0w 1i | 1e 0w 1i |
-| 08 | 1e 0w 1i | 2e 0w 1i | 1e 0w 1i | 2e 0w 1i |
-| 09 | 1e 0w 0i | 3e 0w 0i | 1e 0w 0i | 3e 0w 0i |
-| 10 | 1e 1w 2i | 1e 1w 2i | 1e 1w 2i | 1e 1w 2i |
-| 11 | 1e 1w 2i | 1e 1w 2i | 1e 1w 2i | 1e 1w 2i |
+| # | instance carries | original | orig + mand | replacement | repl + mand |
+|---|---|---|---|---|---|
+| 01 | lab only — no discipline | | 2e minUnmet, sliceMissing | | 2e minUnmet, sliceMissing |
+| 02 | lab ; CH — the intended shape | | | | |
+| 03 | lab + CH in one CC | 3e match>1, fixedWrong×2 | 5e match>1, minUnmet, sliceMissing, fixedWrong×2 | 1e match>1 | 3e match>1, minUnmet, sliceMissing |
+| 04 | lab + exam ; CH — extra code, same CS | 1e fixedWrong | 1e fixedWrong | | |
+| 05 | exam + lab ; CH — fixed code second | 1e fixedWrong | 1e fixedWrong | | |
+| 06 | lab + SNOMED ; CH — translation | 2e fixedWrong×2 | 2e fixedWrong×2 | | |
+| 07 | lab ; RAD — discipline not in bound VS | | | | 1e sliceMissing |
+| 08 | CH only — fixed category absent | 1e sliceMissing | 2e minUnmet, sliceMissing | 1e sliceMissing | 2e minUnmet, sliceMissing |
+| 09 | text only — nothing to discriminate on | 1e sliceMissing | 3e minUnmet, sliceMissing×2 | 1e sliceMissing | 3e minUnmet, sliceMissing×2 |
+| 10 | code, no system | 1e 1w sliceMissing, noSystem | 1e 1w sliceMissing, noSystem | 1e 1w sliceMissing, noSystem | 1e 1w sliceMissing, noSystem |
+| 11 | system, no code | 1e 1w sliceMissing, noCode | 1e 1w sliceMissing, noCode | 1e 1w sliceMissing, noCode | 1e 1w sliceMissing, noCode |
 
 #### Imaging
 
-| # | original | original + mandatory | replacement | replacement + mandatory |
+| # | instance carries | original | orig + mand | replacement | repl + mand |
+|---|---|---|---|---|---|
+| 01 | imaging only — no region | | 2e minUnmet, sliceMissing | | 2e minUnmet, sliceMissing |
+| 02 | imaging ; region — the intended shape | | | | |
+| 03 | both in one CC | 3e match>1, fixedWrong×2 | 5e match>1, minUnmet, sliceMissing, fixedWrong×2 | 1e match>1 | 3e match>1, minUnmet, sliceMissing |
+| 04 | imaging + exam ; region — extra code, same CS | 1e fixedWrong | 1e fixedWrong | | |
+| 05 | exam + imaging ; region — fixed code second | 1e fixedWrong | 1e fixedWrong | | |
+| 06 | imaging ; 39607008 — region not in bound VS | | | | 1e sliceMissing |
+| 07 | region only — fixed category absent | 1e sliceMissing | 2e minUnmet, sliceMissing | 1e sliceMissing | 2e minUnmet, sliceMissing |
+| 08 | text only — nothing to discriminate on | 1e sliceMissing | 3e minUnmet, sliceMissing×2 | 1e sliceMissing | 3e minUnmet, sliceMissing×2 |
+| 09 | system, no code | 1e 1w sliceMissing, noSystem | 1e 1w sliceMissing, noSystem | 1e 1w sliceMissing, noSystem | 1e 1w sliceMissing, noSystem |
+
+#### Labels
+
+| label | severity | validator message id | means | n |
 |---|---|---|---|---|
-| 01 | 0e 0w 0i | 2e 0w 0i | 0e 0w 0i | 2e 0w 0i |
-| 02 | 0e 0w 1i | 0e 0w 1i | 0e 0w 1i | 0e 0w 1i |
-| 03 | 3e 0w 2i | 5e 0w 2i | 1e 0w 2i | 3e 0w 2i |
-| 04 | 1e 0w 1i | 1e 0w 1i | 0e 0w 1i | 0e 0w 1i |
-| 05 | 1e 0w 1i | 1e 0w 1i | 0e 0w 1i | 0e 0w 1i |
-| 06 | 0e 0w 1i | 0e 0w 1i | 0e 0w 1i | 1e 0w 1i |
-| 07 | 1e 0w 1i | 2e 0w 1i | 1e 0w 1i | 2e 0w 1i |
-| 08 | 1e 0w 0i | 3e 0w 0i | 1e 0w 0i | 3e 0w 0i |
-| 09 | 1e 1w 2i | 1e 1w 2i | 1e 1w 2i | 1e 1w 2i |
+| `fixedWrong` | error | `_DT_Fixed_Wrong` | a coding breaks `fixedUri`/`fixedCode` on the fixed slice | 20 |
+| `match>1` | error | `Validation_VAL_Profile_MatchMultiple` | one CodeableConcept matches both slices | 8 |
+| `sliceMissing` | error | `Validation_VAL_Profile_Minimum_SLICE` | a required slice has no matching element | 42 |
+| `minUnmet` | error | `Validation_VAL_Profile_Minimum` | `Observation.category` min 2 not met | 16 |
+| `noSystem` | warning | `Coding_has_no_system__cannot_validate` | coding has no system, so it cannot be validated | 4 |
+| `noCode` | warning | `NO_CODE_PROVIDED_VERSION` | no code supplied | 8 |
 
-### Every distinct category diagnostic, with the severity the validator gave it
-
-| severity | message id | n | what it is |
-|---|---|---|---|
-| error | `Validation_VAL_Profile_MatchMultiple` | 8 | one CodeableConcept matches both slices (case 03 only, all four arms) |
-| error | `Validation_VAL_Profile_Minimum_SLICE` | 42 | a required slice has no matching element |
-| error | `Validation_VAL_Profile_Minimum` | 16 | `Observation.category` min 2 not met, mandatory arms only |
-| error | `_DT_Fixed_Wrong` | 20 | a coding violates `fixedUri`/`fixedCode` — **original arms only** |
-| warning | `Coding_has_no_system__cannot_validate` | 4 | cases 10 / img-09, by construction |
-| warning | `NO_CODE_PROVIDED_VERSION` | 8 | cases 11 / img-09, by construction |
-| information | `Terminology_TX_NoValid_3_CC` | 68 | see finding 4 |
-| information | *(unlabelled)* | 16 | "Reference to draft CodeSystem/ValueSet `observation-category|4.0.1`" |
+`fixedWrong` occurs only in the two original columns, and it is the entire difference on cases
+04, 05 and 06, which go from 1–2 errors to clean. Apart from case 03, where the original
+carries two extra errors, the replacement columns are otherwise identical to the original
+columns. Cases 10, 11 and img-09 are flat across all four arms: a half-supplied coding defeats
+both designs identically, so they discriminate nothing between the designs.
 
 No diagnostic at any severity, in any arm, cites either profile-bound AU category value set.
 
