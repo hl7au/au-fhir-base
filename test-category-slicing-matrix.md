@@ -80,48 +80,108 @@ for a slicing failure.
 
 ## Results
 
-Build of 27 Nov 2026 00:45 UTC, commit `74ad5bda`, publisher **v3.0.7**.
+Build of 30 Nov 2026 01:14 UTC, commit `74ad5bda`, publisher **v3.0.8**. (First read on the
+27 Nov v3.0.7 build of the same commit; every verdict below is identical on both, so the
+publisher bump changed nothing.)
 
 Preconditions verified before reading any case: `qa-txservers.html` lists `tx.hl7.org.au`
 and resolves both `pathology-diagnostic-service-category-1` and
 `imaging-anatomic-region-of-interest-1`; all 80 instances present; all six test profiles
-generated snapshots without error. The 27 errors not attributable to the test instances are
-all pre-existing repository issues (duplicate resource titles, unresolvable `downloads.html`
+generated snapshots without error. The errors not attributable to the test instances are all
+pre-existing repository issues (duplicate resource titles, unresolvable `downloads.html`
 links, `menu.xml href='#'`, SNOMED medication examples, a wrong LOINC display) — none involve
 the test profiles.
 
-### Pathology
+### Verdict per case — pathology
 
 | # | original | original + mandatory | replacement | replacement + mandatory |
 |---|---|---|---|---|
 | 01 | pass | min unmet 1/2; slice MISSING | pass | min unmet 1/2; slice MISSING |
 | 02 | pass | pass | pass | pass |
-| 03 | matches >1 slice; **fixed value wrong** ×2 | matches >1 slice; fixed value wrong ×2; min unmet 1/2; slice MISSING | matches >1 slice | matches >1 slice; min unmet 1/2; slice MISSING |
-| 04 | **fixed value wrong** | **fixed value wrong** | **pass** | **pass** |
-| 05 | **fixed value wrong** | **fixed value wrong** | **pass** | **pass** |
-| 06 | **fixed value wrong** ×2 | **fixed value wrong** ×2 | **pass** | **pass** |
-| 07 | pass (silent) | pass (silent) | pass (silent) | slice MISSING |
+| 03 | matches >1 slice; fixed value wrong ×2 | matches >1 slice; fixed value wrong ×2; min unmet 1/2; slice MISSING | matches >1 slice | matches >1 slice; min unmet 1/2; slice MISSING |
+| 04 | fixed value wrong | fixed value wrong | pass | pass |
+| 05 | fixed value wrong | fixed value wrong | pass | pass |
+| 06 | fixed value wrong ×2 | fixed value wrong ×2 | pass | pass |
+| 07 | pass | pass | pass | slice MISSING |
 | 08 | slice MISSING | min unmet 1/2; slice MISSING | slice MISSING | min unmet 1/2; slice MISSING |
 | 09 | slice MISSING | min unmet 1/2; slice MISSING | slice MISSING | min unmet 1/2; both slices MISSING |
 | 10 | slice MISSING | slice MISSING | slice MISSING | slice MISSING |
 | 11 | slice MISSING | slice MISSING | slice MISSING | slice MISSING |
 
-### Imaging
+Cases where the two designs diverge: **04, 05, 06** (and 03 partly — see findings).
+
+### Verdict per case — imaging
 
 | # | original | original + mandatory | replacement | replacement + mandatory |
 |---|---|---|---|---|
 | 01 | pass | min unmet 1/2; slice MISSING | pass | min unmet 1/2; slice MISSING |
 | 02 | pass | pass | pass | pass |
-| 03 | matches >1 slice; **fixed value wrong** ×2 | matches >1 slice; fixed value wrong ×2; min unmet 1/2; slice MISSING | matches >1 slice | matches >1 slice; min unmet 1/2; slice MISSING |
-| 04 | **fixed value wrong** | **fixed value wrong** | **pass** | **pass** |
-| 05 | **fixed value wrong** | **fixed value wrong** | **pass** | **pass** |
-| 06 | pass (silent) | pass (silent) | pass (silent) | slice MISSING |
+| 03 | matches >1 slice; fixed value wrong ×2 | matches >1 slice; fixed value wrong ×2; min unmet 1/2; slice MISSING | matches >1 slice | matches >1 slice; min unmet 1/2; slice MISSING |
+| 04 | fixed value wrong | fixed value wrong | pass | pass |
+| 05 | fixed value wrong | fixed value wrong | pass | pass |
+| 06 | pass | pass | pass | slice MISSING |
 | 07 | slice MISSING | min unmet 1/2; slice MISSING | slice MISSING | min unmet 1/2; slice MISSING |
 | 08 | slice MISSING | min unmet 1/2; slice MISSING | slice MISSING | min unmet 1/2; both slices MISSING |
 | 09 | slice MISSING | slice MISSING | slice MISSING | slice MISSING |
 
-Totals: original **6/20**, original+mandatory **4/20**, replacement **11/20**,
-replacement+mandatory **7/20**. 86 errors across the 80 instances.
+Cases where the two designs diverge: **04, 05** (and 03 partly).
+
+"pass" means no diagnostic above `information` on `Observation.category`; it is not silence —
+see the severity tables. Totals on that definition: original **6/20**,
+original+mandatory **4/20**, replacement **11/20**, replacement+mandatory **7/20**.
+
+### Severity per case, as the validator reported it
+
+Counted over diagnostics anchored on `Observation.category`, plus the profile-level
+`Minimum`/`Minimum_SLICE` errors which the validator anchors on `Observation`. Excludes the
+two ambient warnings carried by every instance regardless of arm
+(`All_observations_should_have_a_performer` ×80, `OBSERVATION_LOINC_UNITS_REQUIRED` ×44) and
+the `Observation.code` diagnostics on the imaging instances.
+
+#### Pathology
+
+| # | original | original + mandatory | replacement | replacement + mandatory |
+|---|---|---|---|---|
+| 01 | 0e 0w 0i | 2e 0w 0i | 0e 0w 0i | 2e 0w 0i |
+| 02 | 0e 0w 1i | 0e 0w 1i | 0e 0w 1i | 0e 0w 1i |
+| 03 | 3e 0w 0i | 5e 0w 0i | 1e 0w 0i | 3e 0w 0i |
+| 04 | 1e 0w 1i | 1e 0w 1i | 0e 0w 1i | 0e 0w 1i |
+| 05 | 1e 0w 1i | 1e 0w 1i | 0e 0w 1i | 0e 0w 1i |
+| 06 | 2e 0w 3i | 2e 0w 3i | 0e 0w 3i | 0e 0w 3i |
+| 07 | 0e 0w 1i | 0e 0w 1i | 0e 0w 1i | 1e 0w 1i |
+| 08 | 1e 0w 1i | 2e 0w 1i | 1e 0w 1i | 2e 0w 1i |
+| 09 | 1e 0w 0i | 3e 0w 0i | 1e 0w 0i | 3e 0w 0i |
+| 10 | 1e 1w 2i | 1e 1w 2i | 1e 1w 2i | 1e 1w 2i |
+| 11 | 1e 1w 2i | 1e 1w 2i | 1e 1w 2i | 1e 1w 2i |
+
+#### Imaging
+
+| # | original | original + mandatory | replacement | replacement + mandatory |
+|---|---|---|---|---|
+| 01 | 0e 0w 0i | 2e 0w 0i | 0e 0w 0i | 2e 0w 0i |
+| 02 | 0e 0w 1i | 0e 0w 1i | 0e 0w 1i | 0e 0w 1i |
+| 03 | 3e 0w 2i | 5e 0w 2i | 1e 0w 2i | 3e 0w 2i |
+| 04 | 1e 0w 1i | 1e 0w 1i | 0e 0w 1i | 0e 0w 1i |
+| 05 | 1e 0w 1i | 1e 0w 1i | 0e 0w 1i | 0e 0w 1i |
+| 06 | 0e 0w 1i | 0e 0w 1i | 0e 0w 1i | 1e 0w 1i |
+| 07 | 1e 0w 1i | 2e 0w 1i | 1e 0w 1i | 2e 0w 1i |
+| 08 | 1e 0w 0i | 3e 0w 0i | 1e 0w 0i | 3e 0w 0i |
+| 09 | 1e 1w 2i | 1e 1w 2i | 1e 1w 2i | 1e 1w 2i |
+
+### Every distinct category diagnostic, with the severity the validator gave it
+
+| severity | message id | n | what it is |
+|---|---|---|---|
+| error | `Validation_VAL_Profile_MatchMultiple` | 8 | one CodeableConcept matches both slices (case 03 only, all four arms) |
+| error | `Validation_VAL_Profile_Minimum_SLICE` | 42 | a required slice has no matching element |
+| error | `Validation_VAL_Profile_Minimum` | 16 | `Observation.category` min 2 not met, mandatory arms only |
+| error | `_DT_Fixed_Wrong` | 20 | a coding violates `fixedUri`/`fixedCode` — **original arms only** |
+| warning | `Coding_has_no_system__cannot_validate` | 4 | cases 10 / img-09, by construction |
+| warning | `NO_CODE_PROVIDED_VERSION` | 8 | cases 11 / img-09, by construction |
+| information | `Terminology_TX_NoValid_3_CC` | 68 | see finding 4 |
+| information | *(unlabelled)* | 16 | "Reference to draft CodeSystem/ValueSet `observation-category|4.0.1`" |
+
+No diagnostic at any severity, in any arm, cites either profile-bound AU category value set.
 
 ## Findings
 
@@ -141,26 +201,43 @@ it sits. Case 05 proves it is position-independent; case 06 produces two errors 
 SNOMED translation, one for system and one for code. `patternCodeableConcept` has no such
 property, which is why the replacement passes all five.
 
+All 20 `_DT_Fixed_Wrong` errors in the run fall in the two original arms. The replacement
+produces none.
+
 **2. Nothing regresses.** Every case the original passes, the replacement passes. The
-replacement column dominates the original column outright.
+replacement column dominates the original column outright, at every severity: there is no
+case where the replacement reports more of anything than the original.
 
 **3. Case 03 is pre-existing, not introduced.** `Element matches more than one slice —
 lab, specificDiscipline` fires identically in all four arms, including both original arms.
 Carrying both concepts as two codings inside one CodeableConcept is ambiguous under either
 design. The original is in fact worse: it emits a pair of fixed-value errors on top of the
 multi-slice match, because the second coding is measured against the fixed slice it also
-matched; the replacement emits only the match. Still unresolved, and a candidate for a `coding`
+matched (3 errors vs the replacement's 1). Still unresolved, and a candidate for a `coding`
 discriminator or closed/ordered slicing — but it is not a consequence of FHIR-58193.
 
-**4. Both designs are silent on an invalid variable-slice code.** Pathology 07 and imaging 06
-carry a real code under the correct code system that is **not** a member of the bound value
-set. Across the 80 instances there are **zero** terminology diagnostics at any severity — the
-only warnings on those instances are the unrelated performer best-practice and LOINC-units
-warnings. The original's `extensible` binding does not flag it; the replacement's `required`
-binding does not either, because it is consumed as the discriminator, where a non-member
-simply means the slice did not match. The sole arm that says anything is
-replacement+mandatory, and it reports `slice MISSING`, which misdescribes the problem: the
-author did supply a discipline, they supplied an unlisted one.
+**4. Neither design flags a code outside the profile's bound value set.**
+
+Pathology 07 and imaging 06 carry a real code under the correct code system that is **not** a
+member of the bound NCTS value set. **Zero diagnostics in the entire run — at any severity, in
+any arm — cite `pathology-diagnostic-service-category-1` or
+`imaging-anatomic-region-of-interest-1`.** The original's `extensible` binding does not reach
+them; the replacement's `required` binding does not either, because it is consumed as the
+discriminator, where a non-member simply means the slice did not match. The sole arm that says
+anything is replacement+mandatory, and it reports `slice MISSING`, which misdescribes the
+problem: the author did supply a discipline, they supplied an unlisted one.
+
+These cases do carry one `information` diagnostic, and it is easy to misread as the binding
+working. It is not:
+
+> `Observation.category[1]` — None of the codings provided are in the value set
+> 'Observation Category Codes' (`http://hl7.org/fhir/ValueSet/observation-category|4.0.1`),
+> and a coding is recommended to come from this value set (codes = `…v2-0074#RAD`)
+
+That is R4's inherited **preferred** binding on `Observation.category`, not the AU binding, and
+it fires for *every* second category in both designs — including case 02, the intended valid
+shape, with a code (`CH`) that is a perfectly good value set member. So it carries no signal
+about discipline validity at all. All 68 instances of it are this message.
 
 This is not an argument against the change — the two designs are equally weak here — but if
 rejecting unlisted discipline/region codes matters, neither binding achieves it and a separate
@@ -179,3 +256,9 @@ routing the bound value sets are unresolvable, every discipline/region category 
 correct. A build on 26 Nov initially appeared to condemn the replacement for exactly this
 reason: IG Publisher 3.0.2 made `-tx` suppress the terminology ecosystem unless `-ecosystem`
 was also passed, and build.fhir.org passes `-tx`. Fixed upstream by 3.0.4.
+
+Severity matters as much as presence. A `pass` in the verdict tables means no diagnostic above
+`information`, and three separate `information`-level messages fire on category paths in all
+four arms; none of them indicates a profile binding was checked. Read the verdict table and the
+severity table together, and treat any claim that a binding "works" as unproven unless a
+diagnostic actually names that value set.
