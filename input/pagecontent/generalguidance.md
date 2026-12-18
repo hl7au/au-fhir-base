@@ -129,8 +129,17 @@ Generic use case resource profiles are defined as open, allowing additional elem
 Generic use case resource profiles remain definitional, encourage derivation, and do not include _Must Support_ or Obligation. Constraints are limited to defining the particular scope and typically include some type of fixed value or terminology constraint to describe the kind of concept. Constraints are still minimal to avoid limiting downstream IG modelling and implementation choices.
 
 When an IG project starts that covers the scope of an AU Base generic use case resource profile, that profile is moved to new IG project and then either deprecated or removed in AU Base. For example:
-* the AU Core vital signs profiles started in AU Base and were subsequently moved to AU Core and then removed from AU Base
-* the AU eRequesting Diagnostic Request profile started in AU Base and was subsequently moved to AU eRequesting and then deprecated in AU Base
+* AU Core vital signs profiles started in AU Base and were subsequently moved to AU Core and then removed from AU Base
+* AU eRequesting Diagnostic Request profile started in AU Base and was subsequently moved to AU eRequesting and then deprecated in AU Base
+
+Use case specific profiles in AU Base are as follows:
+* AU Base Diagnostic Result - for a diagnostic observation.
+* AU Base Diagnostic Imaging Result - for a diagnostic imaging observation.
+* AU Base Pathology Result - for a pathology observation.
+* AU Base Diagnostic Report - for diagnostic reports.
+* AU Base Pathology Report - for pathology reports.
+
+Where FHIR Specimen is referenced by AU Base profiles it is constrained to be AU Base Specimen where applicable to use case specific profiles. In AU Base this includes referencing in AU Base Diagnostic Report (`DiagnosticReport.specimen`), AU Base Pathology Report (`DiagnosticReport.specimen`), AU Base Pathology Result (`Observation.specimen`), and AU Base Specimen itself (`Specimen.parent`).
 
 ### Maturity Levels 
 These levels used for HL7 AU FHIR Implementation Guides are associated with the [FHIR Maturity Model](http://hl7.org/fhir/R4/versions.html#maturity) and adjusted for local use.
