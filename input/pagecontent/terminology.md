@@ -742,8 +742,8 @@ The following code systems are referenced by the value sets listed above.
         <td>HL7 Australia</td>
     </tr>
     <tr>
-        <td><a href="CodeSystem-mims-external.html">Monthly Index of Medical Specialties (MIMS)</a><br/>This code system is deprecated; it is intended it will be removed in future versions and support with metadata records.</td>
-        <td><a href="ValueSet-mims.html">MIMS</a></td>
+        <td><a href="CodeSystem-mims-external.html">Monthly Index of Medical Specialties (MIMS)</a></td>
+        <td><a href="ValueSet-mims.html">MIMS</a><br/>This code system is deprecated; it is intended it will be removed in future versions and support with metadata records.</td>
         <td>AU Base</td>
         <td>MIMS Australia Pty Ltd</td>
     </tr>
@@ -760,8 +760,8 @@ The following code systems are referenced by the value sets listed above.
         <td>Health Level Seven International</td>
     </tr>   
     <tr>
-        <td><a href="CodeSystem-pbs-item-external.html">PBS Item Codes</a><br/>This code system is deprecated; it is intended it will be removed in future versions and support with metadata records.</td>
-        <td><a href="ValueSet-pbs-item.html">PBS Item Codes</a></td>
+        <td><a href="CodeSystem-pbs-item-external.html">PBS Item Codes</a></td>
+        <td><a href="ValueSet-pbs-item.html">PBS Item Codes</a><br/>This code system is deprecated; it is intended it will be removed in future versions and support with metadata records.</td>
         <td>AU Base</td>
         <td>Department of Health and Aged Care, Commonwealth of Australia</td>
     </tr>
