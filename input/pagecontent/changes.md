@@ -68,6 +68,7 @@ This version of current build reinstates profiles not included in the AU Base 7.
       <li><a href="ValueSet-au-jurisdiction-extended.html">Jurisdiction ValueSet - AU Extended</a> (<a href="https://jira.hl7.org/browse/FHIR-58632">FHIR-58632</a>)</li>
     </ul>
   </li>
+  <li>Added further guidance on use-case specific profiling approach in AU Base to the <a href="https://hl7.org.au/fhir/6.0.0/generalguidance.html#representing-body-site-which-may-include-laterality">General Guidance</a> page  (<a href="https://jira.hl7.org/browse/FHIR-58691">FHIR-58691</a>).</li> 
   <li><a href="StructureDefinition-au-medication.html">AU Base Medication</a>:
     <ul>
       <li>Changed Medication.code.coding.extension slice name for the Medication Type extension from medicationClass to medicationType (<a href="https://jira.hl7.org/browse/FHIR-58677">FHIR-58677</a>).</li>
