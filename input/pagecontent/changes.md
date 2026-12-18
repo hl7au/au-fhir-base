@@ -38,6 +38,12 @@ This version of current build reinstates profiles not included in the AU Base 7.
 
 #### Changes in This Version
 <ul>
+  <li>Deprecated code systems:
+    <ul>
+      <li><a href="CodeSystem-mims-external.html">Monthly Index of Medical Specialties (MIMS)</a> (<a href="https://jira.hl7.org/browse/FHIR-58097">FHIR-58097</a>)</li>
+      <li><a href="CodeSystem-pbs-item-external.html">PBS Item Codes</a> (<a href="https://jira.hl7.org/browse/FHIR-58097">FHIR-58097</a>)</li>
+    </ul>
+  </li>
   <li>Deprecated value sets:
     <ul>
       <li><a href="ValueSet-au-jurisdiction-extended.html">Jurisdiction ValueSet - AU Extended</a> (<a href="https://jira.hl7.org/browse/FHIR-58632">FHIR-58632</a>)</li>
