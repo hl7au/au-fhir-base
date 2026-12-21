@@ -57,7 +57,7 @@ The following value sets form part of localised requirements (i.e. are reference
       <td>NCTS</td>
     </tr>
     <tr>
-      <td><a href="https://healthterminologies.gov.au/fhir/ValueSet/assertion-of-absence-1">Assertion Of Absence</a></td>
+      <td><a href="https://healthterminologies.gov.au/fhir/ValueSet/assertion-of-absence-2">Assertion Of Absence</a></td>
       <td><a href="StructureDefinition-au-norelevantfinding.html">AU Assertion of No Relevant Finding</a></td>
       <td>NCTS</td>
     </tr>
@@ -819,7 +819,7 @@ The following code systems are referenced by the value sets listed above.
             <a href="https://healthterminologies.gov.au/fhir/ValueSet/adverse-reaction-agent-1">Adverse Reaction Agent</a>,
             <a href="https://healthterminologies.gov.au/fhir/ValueSet/adverse-reaction-clinical-manifestation-1">Adverse Reaction Clinical Manifestation</a>,
             <a href="ValueSet-amt-mp-codes.html">AMT Medicinal Product and Substances</a>, 
-            <a href="https://healthterminologies.gov.au/fhir/ValueSet/assertion-of-absence-1">Assertion Of Absence</a>, 
+            <a href="https://healthterminologies.gov.au/fhir/ValueSet/assertion-of-absence-2">Assertion Of Absence</a>, 
             <a href="https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-1">Australian Medication</a>, 
             <a href="https://healthterminologies.gov.au/fhir/ValueSet/australian-medication-use-1">Australian Medication Use</a>, 
             <a href="https://healthterminologies.gov.au/fhir/ValueSet/amt-vaccine-1">Australian Medicines Terminology Vaccine</a>,  
