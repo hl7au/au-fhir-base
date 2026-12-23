@@ -43,6 +43,16 @@ This version of current build reinstates profiles not included in the AU Base 7.
       <li><a href="ValueSet-au-jurisdiction-extended.html">Jurisdiction ValueSet - AU Extended</a> (<a href="https://jira.hl7.org/browse/FHIR-58632">FHIR-58632</a>)</li>
     </ul>
   </li>
+  <li><a href="StructureDefinition-au-imagingreport.html">AU Base Diagnostic Imaging Report</a>:
+    <ul>
+      <li>Changed usage notes on reporting a study to align with AU Core guidance (<a href="https://jira.hl7.org/browse/FHIR-58651">FHIR-58651</a>).</li>
+    </ul>
+  </li>
+  <li><a href="StructureDefinition-au-diagnosticreport.html">AU Base DiagnosticReport</a>:
+    <ul>
+      <li>Changed usage notes on reporting a study or panel to align with AU Core guidance (<a href="https://jira.hl7.org/browse/FHIR-58651">FHIR-58651</a>).</li>
+    </ul>
+  </li>
   <li><a href="StructureDefinition-au-medication.html">AU Base Medication</a>:
     <ul>
       <li>Changed Medication.code.coding.extension slice name for the Medication Type extension from medicationClass to medicationType (<a href="https://jira.hl7.org/browse/FHIR-58677">FHIR-58677</a>).</li>
@@ -77,6 +87,7 @@ This version of current build reinstates profiles not included in the AU Base 7.
     <ul>
       <li>Changed DiagnosticReport.code binding to RCPA - SPIA Requesting Pathology Terminology Reference Set (preferred) (<a href="https://jira.hl7.org/browse/FHIR-57529">FHIR-57529</a>).</li>
       <li>Removed guidance on using discipline specific value sets for DiagnosticReport.code (<a href="https://jira.hl7.org/browse/FHIR-57529">FHIR-57529</a>).</li>
+      <li>Changed usage notes on reporting a panel to align with AU Core guidance (<a href="https://jira.hl7.org/browse/FHIR-58651">FHIR-58651</a>).</li>
     </ul>
   </li>
   <li><a href="StructureDefinition-au-patient.html">AU Base Patient</a>:
