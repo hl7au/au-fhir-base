@@ -2,7 +2,7 @@
 
 #### Equivalence with Australian Medicines Terminology (AMT) concepts
 
-Where a medication is coded using the [Australian Medicines Terminology (AMT)](https://www.digitalhealth.gov.au/healthcare-providers/product-releases/australian-medicines-terminology), some Medication Type concepts are equivalent to AMT model concepts. The AMT v4 model replaces the concepts used in the AMT v3 model. The table below lists the equivalent AMT v3 and AMT v4 concepts for each applicable Medication Type code.
+Where a medication is coded using the [Australian Medicines Terminology (AMT)](https://www.digitalhealth.gov.au/healthcare-providers/product-releases/australian-medicines-terminology), some Medication Type concepts are equivalent to AMT model concepts. The AMT v4 model replaces the concepts used in the AMT v3 model. The table below lists the appropriate AMT v3 and AMT v4 concepts for each applicable Medication Type code.
 
 <table class="grid">
   <thead>
