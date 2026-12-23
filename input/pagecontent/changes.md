@@ -48,6 +48,11 @@ This version of current build reinstates profiles not included in the AU Base 7.
       <li>Changed usage notes on reporting a study to align with AU Core guidance (<a href="https://jira.hl7.org/browse/FHIR-58651">FHIR-58651</a>).</li>
     </ul>
   </li>
+  <li><a href="StructureDefinition-au-imagingresult.html">AU Base Diagnostic Imaging Result</a>:
+    <ul>
+      <li>Removed usage notes on grouping the results of a multi-modality procedure (<a href="https://jira.hl7.org/browse/FHIR-58651">FHIR-58651</a>).</li>
+    </ul>
+  </li>
   <li><a href="StructureDefinition-au-diagnosticreport.html">AU Base DiagnosticReport</a>:
     <ul>
       <li>Changed usage notes on reporting a study or panel to align with AU Core guidance (<a href="https://jira.hl7.org/browse/FHIR-58651">FHIR-58651</a>).</li>
