@@ -10,7 +10,7 @@ This version introduces the following non-compatible changes.
 <ul>
   <li><a href="StructureDefinition-au-norelevantfinding.html">AU Assertion of No Relevant Finding</a>:
     <ul>
-      <li>Changed Observation.value[x] binding to <a href="https://healthterminologies.gov.au/fhir/ValueSet/assertion-of-absence-2">Assertion Of Absence</a> version 2 (extensible) (<a href="https://jira.hl7.org/browse/FHIR-57347">FHIR-57347</a>).</li>
+      <li>Changed Observation.value[x] binding to <a href="https://healthterminologies.gov.au/fhir/ValueSet/assertion-of-absence-2">Assertion Of Absence</a> (extensible), replacing SNOMED CT code 1234391000168107 &#124;No known current medicines&#124; with 787481004 &#124;No known medications&#124; to align with AU Base guidance on representing no known medications for a patient (<a href="https://jira.hl7.org/browse/FHIR-57347">FHIR-57347</a>).</li>
     </ul>
   </li>
   <li><a href="StructureDefinition-au-patient.html">AU Base Patient</a>:
@@ -50,7 +50,7 @@ This version of current build reinstates profiles not included in the AU Base 7.
   </li>
   <li><a href="StructureDefinition-au-norelevantfinding.html">AU Assertion of No Relevant Finding</a>:
     <ul>
-      <li>Changed Observation.value[x] binding to <a href="https://healthterminologies.gov.au/fhir/ValueSet/assertion-of-absence-2">Assertion Of Absence</a> version 2 (extensible) (<a href="https://jira.hl7.org/browse/FHIR-57347">FHIR-57347</a>).</li>
+      <li>Changed Observation.value[x] binding to <a href="https://healthterminologies.gov.au/fhir/ValueSet/assertion-of-absence-2">Assertion Of Absence</a> (extensible), replacing SNOMED CT code 1234391000168107 &#124;No known current medicines&#124; with 787481004 &#124;No known medications&#124; to align with AU Base guidance on representing no known medications for a patient (<a href="https://jira.hl7.org/browse/FHIR-57347">FHIR-57347</a>).</li>
     </ul>
   </li>
   <li><a href="StructureDefinition-au-medication.html">AU Base Medication</a>:
