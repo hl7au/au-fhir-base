@@ -126,21 +126,25 @@ In AU Base, generic use case resource profiles (e.g. [AU Medicine List](Structur
 
 Generic use case resource profiles are defined as open, allowing additional elements and rules. This results in a more flexible template that can be used across wider contexts, but also means that the resource content is not closed, and applications have to decide how to handle content not described by the profile.
 
-Generic use case resource profiles remain definitional, encourage derivation, and do not include _Must Support_ or Obligation. Constraints are limited to defining the particular scope and typically include some type of fixed value or terminology constraint to describe the kind of concept. Constraints are still minimal to avoid limiting downstream IG modelling and implementation choices.
+Generic use case resource profiles remain definitional, encourage derivation, and do not include _Must Support_ nor Obligation. Constraints are limited to defining the particular scope and typically include some type of fixed value or terminology constraint to describe the kind of concept. Constraints are still minimal to avoid limiting downstream IG modelling and implementation choices.
 
 Generic use case resource profiles in AU Base are as follows:
+* [AU Assertion of No Relevant Finding](StructureDefinition-au-norelevantfinding.html)
 * [AU Base Diagnostic Imaging Report](StructureDefinition-au-imagingreport.html)
 * [AU Base Diagnostic Imaging Result](StructureDefinition-au-imagingresult.html)
 * [AU Base Diagnostic Result](StructureDefinition-au-diagnosticresult.html)
-* [AU Base DiagnosticReport](StructureDefinition-au-diagnosticreport.html)
 * [AU Base Pathology Report](StructureDefinition-au-pathologyreport.html)
 * [AU Base Pathology Result](StructureDefinition-au-pathologyresult.html)
+* [AU Medicine List](StructureDefinition-au-medlist.html)
+
+Generic use case resource profiles may constrain reference targets to AU Base profiles, whereas references in base resource profiles are generally not constrained. The difference in approach is as follows:
+* Base resource profiles: these profiles apply across all use cases, so references are not constrained, to avoid limiting the opportunities for downstream IGs and applications to define their own business rules (see [Base Resource Profile Approach](generalguidance.html#base-resource-profile-approach)).
+* Generic use case resource profiles: these profiles define the structure for a particular use case, so a reference target may be constrained where the referenced resource forms part of the content of that structure. For example, `DiagnosticReport.specimen` in [AU Base Pathology Report](StructureDefinition-au-pathologyreport.html) and `Observation.specimen` in [AU Base Pathology Result](StructureDefinition-au-pathologyresult.html) are constrained to [AU Base Specimen](StructureDefinition-au-specimen.html).
 
 When an IG project starts that covers the scope of an AU Base generic use case resource profile, that profile is moved to new IG project and then either deprecated or removed in AU Base. For example:
 * AU Core vital signs profiles started in AU Base and were subsequently moved to AU Core and then removed from AU Base
 * AU eRequesting Diagnostic Request profile started in AU Base and was subsequently moved to AU eRequesting and then deprecated in AU Base
 
-Where FHIR Specimen is referenced by AU Base profiles it is constrained to be AU Base Specimen where applicable to use case specific profiles. In AU Base this includes referencing in AU Base Diagnostic Report (`DiagnosticReport.specimen`), AU Base Pathology Report (`DiagnosticReport.specimen`), AU Base Pathology Result (`Observation.specimen`), and AU Base Specimen itself (`Specimen.parent`).
 
 ### Maturity Levels 
 These levels used for HL7 AU FHIR Implementation Guides are associated with the [FHIR Maturity Model](http://hl7.org/fhir/R4/versions.html#maturity) and adjusted for local use.
