@@ -43,6 +43,7 @@ This version of current build reinstates profiles not included in the AU Base 7.
       <li><a href="ValueSet-au-jurisdiction-extended.html">Jurisdiction ValueSet - AU Extended</a> (<a href="https://jira.hl7.org/browse/FHIR-58632">FHIR-58632</a>)</li>
     </ul>
   </li>
+  <li>Added a list of generic use case resource profiles, and guidance on when references are constrained to AU Base profiles, to the Generic Use Case Resource Profile Approach section of the <a href="generalguidance.html#generic-use-case-resource-profile-approach">General Guidance</a> page (<a href="https://jira.hl7.org/browse/FHIR-58691">FHIR-58691</a>).</li>
   <li><a href="StructureDefinition-au-medication.html">AU Base Medication</a>:
     <ul>
       <li>Changed Medication.code.coding.extension slice name for the Medication Type extension from medicationClass to medicationType (<a href="https://jira.hl7.org/browse/FHIR-58677">FHIR-58677</a>).</li>
