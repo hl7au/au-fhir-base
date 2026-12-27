@@ -46,5 +46,7 @@ The following items are under consideration to add to AU Base ([Link to Deferred
   * Ahpra Registration Details (deprecated in AU Base 6.0.0)
   * Result Copies To (deprecated in AU Base 6.0.0)
   * AMT Medicinal Product and Substances (deprecated in AU Base 6.0.0)
+  * Monthly Index of Medical Specialties (MIMS) CodeSystem resource (deprecated in AU Base 7.0.0)
+  * PBS Item Codes CodeSystem resource (deprecated in AU Base 7.0.0)
 
   
