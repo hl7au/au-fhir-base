@@ -8,6 +8,11 @@ This change log documents the significant updates and resolutions implemented fr
 #### Breaking Changes <a name="breakingchangestbd"></a>
 This version introduces the following non-compatible changes.
 <ul>
+  <li><a href="StructureDefinition-au-norelevantfinding.html">AU Assertion of No Relevant Finding</a>:
+    <ul>
+      <li>Changed Observation.value[x] binding to <a href="https://healthterminologies.gov.au/fhir/ValueSet/assertion-of-absence-2">Assertion Of Absence</a> (extensible), replacing SNOMED CT code 1234391000168107 &#124;No known current medicines&#124; with 787481004 &#124;No known medications&#124; to align with AU Base guidance on representing no known medications for a patient (<a href="https://jira.hl7.org/browse/FHIR-57347">FHIR-57347</a>).</li>
+    </ul>
+  </li>
   <li><a href="StructureDefinition-au-patient.html">AU Base Patient</a>:
     <ul>
       <li>Removed invariant inv-pat-5 from RSG.jurisdiction that bound <a href="ValueSet-au-jurisdiction-extended.html">Jurisdiction ValueSet - AU Extended</a> (extensible) (<a href="https://jira.hl7.org/browse/FHIR-58632">FHIR-58632</a>).</li>
@@ -44,6 +49,11 @@ This version of current build reinstates profiles not included in the AU Base 7.
     </ul>
   </li>
   <li>Added a list of generic use case resource profiles, and guidance on when references are constrained to AU Base profiles, to the Generic Use Case Resource Profile Approach section of the <a href="generalguidance.html#generic-use-case-resource-profile-approach">General Guidance</a> page (<a href="https://jira.hl7.org/browse/FHIR-58691">FHIR-58691</a>).</li>
+  <li><a href="StructureDefinition-au-norelevantfinding.html">AU Assertion of No Relevant Finding</a>:
+    <ul>
+      <li>Changed Observation.value[x] binding to <a href="https://healthterminologies.gov.au/fhir/ValueSet/assertion-of-absence-2">Assertion Of Absence</a> (extensible), replacing SNOMED CT code 1234391000168107 &#124;No known current medicines&#124; with 787481004 &#124;No known medications&#124; to align with AU Base guidance on representing no known medications for a patient (<a href="https://jira.hl7.org/browse/FHIR-57347">FHIR-57347</a>).</li>
+    </ul>
+  </li>
   <li><a href="StructureDefinition-au-medication.html">AU Base Medication</a>:
     <ul>
       <li>Changed Medication.code.coding.extension slice name for the Medication Type extension from medicationClass to medicationType (<a href="https://jira.hl7.org/browse/FHIR-58677">FHIR-58677</a>).</li>
