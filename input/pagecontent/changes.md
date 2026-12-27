@@ -45,7 +45,7 @@ This version of current build reinstates profiles not included in the AU Base 7.
   </li>
   <li><a href="StructureDefinition-au-imagingresult.html">AU Base Diagnostic Imaging Result</a>:
     <ul>
-      <li>Changed usage notes on representing a set of results to align with AU Core guidance (<a href="https://jira.hl7.org/browse/FHIR-58658">FHIR-58658</a>).</li>
+      <li>Replaced guidance on representing study series or panels with more general guidance on representing single and grouped observation results, consistent with the FHIR standard (<a href="https://jira.hl7.org/browse/FHIR-58658">FHIR-58658</a>).</li>
     </ul>
   </li>
   <li><a href="StructureDefinition-au-medication.html">AU Base Medication</a>:
@@ -86,7 +86,7 @@ This version of current build reinstates profiles not included in the AU Base 7.
   </li>
   <li><a href="StructureDefinition-au-pathologyresult.html">AU Base Pathology Result</a>:
     <ul>
-      <li>Changed usage notes on representing a set of results to align with AU Core guidance (<a href="https://jira.hl7.org/browse/FHIR-58658">FHIR-58658</a>).</li>
+      <li>Replaced guidance on representing study series or panels with more general guidance on representing single and grouped observation results, consistent with the FHIR standard (<a href="https://jira.hl7.org/browse/FHIR-58658">FHIR-58658</a>).</li>
     </ul>
   </li>
   <li><a href="StructureDefinition-au-patient.html">AU Base Patient</a>:
